@@ -122,9 +122,7 @@ export default function Home() {
       {/* Hero */}
       <div className="hero" id="top">
         <div>
-          <div className="status">
-            <i></i>Based in Islamabad & Rawalpindi, Pakistan
-          </div>
+      
           <h1>Hassan Ali</h1>
           <h2>MERN Stack Developer</h2>
           <p className="lead">
@@ -312,7 +310,7 @@ export default function Home() {
 
       <footer>
         <span>Hassan Ali</span>
-        <span>Islamabad, 2026</span>
+        Web developer.
       </footer>
     </div>
   );
