@@ -1,14 +1,15 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import  me from "../public/me.jpg";
+import me from "../public/me.jpg";
+
 const projects = [
   {
-    kind: "Frontend  ",
+    kind: "Frontend",
     title: "FIT Institute CRM",
     description:
       "Student LMS portal with geo-based attendance, form tracking and Firebase login.",
-    tech: ["React","express",  "Node.js", "MongoDB"],
+    tech: ["React", "Express", "Node.js", "MongoDB"],
     live: "https://institute-crm-nine.vercel.app/",
     wide: true,
   },
@@ -19,22 +20,22 @@ const projects = [
       "Online store where you browse and search products, built mobile-first.",
     tech: ["React", "Node.js", "Express", "MongoDB"],
     live: "https://ecommerce-site-two-weld.vercel.app",
-  }, 
+  },
   {
     kind: "Frontend + backend",
     title: "College Portal",
     description: "Portal for students and admins with role-based access.",
-    tech: ["next.js", "Node.js", "MongoDB"],
+    tech: ["Next.js", "Node.js", "MongoDB"],
     live: "https://collage-portal-rd9h.vercel.app/",
   },
   {
     kind: "Frontend",
     title: "To-Do Task App",
-    description: "Add, edit and delete tasks, saved in your browser with permanent storage.",
+    description:
+      "Add, edit and delete tasks, saved in your browser with permanent storage.",
     tech: ["React", "localStorage"],
     live: "https://todo-task-project-puce.vercel.app",
   },
-
 ];
 
 const skills = [
@@ -48,6 +49,15 @@ const skills = [
     group: "Tools and deployment",
     items: ["Git", "GitHub", "Vercel", "Render", "Responsive design"],
   },
+];
+
+const ticker = ["React", "Next.js", "Node.js", "Express", "MongoDB", "Firebase", "Redux", "Tailwind"];
+
+const facts = [
+  { k: "Location", v: "Islamabad, Pakistan" },
+  { k: "Focus", v: "MERN full stack" },
+  { k: "Deploys on", v: "Vercel, Render" },
+  { k: "Education", v: "Virtual University of Pakistan" },
 ];
 
 const contacts = [
@@ -104,6 +114,11 @@ export default function Home() {
 
   return (
     <div className="wrap">
+      {/* decor */}
+      <div className="decor ring spin" aria-hidden="true" />
+      <div className="decor dot float" aria-hidden="true" />
+      <div className="decor box spin" aria-hidden="true" />
+
       <header className="top">
         <a className="logo" href="#top">
           Hassan<span>.</span>
@@ -114,23 +129,28 @@ export default function Home() {
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
           <button className="toggle" type="button" onClick={toggleTheme}>
-            theme
+            Theme
           </button>
         </nav>
       </header>
 
       {/* Hero */}
       <div className="hero" id="top">
-        <div>
-      
-          <h1>Hassan Ali</h1>
-          <h2>MERN Stack Developer</h2>
-          <p className="lead">
+        <div className="hero-text">
+          <div className="badge up">
+            <span className="ping" />
+            Open to opportunities
+          </div>
+          <h1 className="up d1">
+            Hassan <span className="sw">Ali</span>
+          </h1>
+          <h2 className="role up d2">MERN Stack Developer</h2>
+          <p className="lead up d3">
             I build fast, responsive and user-friendly web applications with
             React, Node.js, Express and MongoDB, and I deploy them so you can
             open and use them.
           </p>
-          <div className="cta">
+          <div className="cta up d4">
             <a className="btn primary" href="#projects">
               View my work
             </a>
@@ -138,21 +158,21 @@ export default function Home() {
               Contact me
             </a>
           </div>
-          <div className="socials">
+          <div className="socials up d4">
             <a href="https://github.com/hassanali61333" target="_blank" rel="noreferrer">
-              GitHub
+              GitHub &#8599;
             </a>
             <a
               href="https://linkedin.com/in/hassan-ali-101ab8380"
               target="_blank"
               rel="noreferrer"
             >
-              LinkedIn
+              LinkedIn &#8599;
             </a>
           </div>
         </div>
 
-        <div className="portrait">
+        <div className="portrait up d2">
           <div className="frame">
             <Image
               src={me}
@@ -162,30 +182,40 @@ export default function Home() {
               priority
             />
           </div>
-          <div className="chip">
+          <div className="chip float">
             <small>Stack</small>
-            <strong>
-              MERN <em>+</em> Firebase
-            </strong>
+            <strong>MERN + Firebase</strong>
           </div>
+        </div>
+      </div>
+
+      {/* Skills marquee */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[...ticker, ...ticker].map((t, i) => (
+            <span key={i}>
+              {t}
+              <i>&#9679;</i>
+            </span>
+          ))}
         </div>
       </div>
 
       {/* Stats */}
       <div className="stats">
-        <div className="stat">
-          <b>5</b>
+        <div className="stat up">
+          <b>{projects.length}</b>
           <span>Live projects</span>
         </div>
-        <div className="stat">
+        <div className="stat up d1">
           <b>MERN</b>
           <span>Full stack</span>
         </div>
-        <div className="stat">
+        <div className="stat up d2">
           <b>Vercel</b>
           <span>Deployments</span>
         </div>
-        <div className="stat">
+        <div className="stat up d3">
           <b>Git</b>
           <span>GitHub workflow</span>
         </div>
@@ -194,10 +224,12 @@ export default function Home() {
       {/* About */}
       <section id="about">
         <div className="sec-head">
-          <h2>About me</h2>
+          <h2>
+            About <em>me</em>
+          </h2>
         </div>
         <div className="about">
-          <div>
+          <div className="about-text">
             <p>
               I am a MERN stack developer from Islamabad. I like building clean,
               quick web apps, and I have built several projects with React,
@@ -210,22 +242,12 @@ export default function Home() {
             </p>
           </div>
           <div className="facts">
-            <div>
-              <span>Location</span>
-              <span>Islamabad, Pakistan</span>
-            </div>
-            <div>
-              <span>Focus</span>
-              <span>MERN full stack</span>
-            </div>
-            <div>
-              <span>Deploys on</span>
-              <span>Vercel, Render</span>
-            </div>
-            <div>
-              <span>Education</span>
-              <span>Virtual University of Pakistan</span>
-            </div>
+            {facts.map((f) => (
+              <div key={f.k}>
+                <span>{f.k}</span>
+                <span>{f.v}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -233,13 +255,18 @@ export default function Home() {
       {/* Projects */}
       <section id="projects">
         <div className="sec-head">
-          <h2>Projects</h2>
+          <h2>
+            Pro<em>jects</em>
+          </h2>
           <p>Live websites I have built</p>
         </div>
         <div className="projects">
-          {projects.map((p) => (
+          {projects.map((p, i) => (
             <article key={p.title} className={`project${p.wide ? " wide" : ""}`}>
-              <div className="kind">{p.kind}</div>
+              <div className="project-top">
+                <span className="kind">{p.kind}</span>
+                <span className="num">{String(i + 1).padStart(2, "0")}</span>
+              </div>
               <h3>{p.title}</h3>
               <p>{p.description}</p>
               <div className="tags">
@@ -249,11 +276,9 @@ export default function Home() {
                   </span>
                 ))}
               </div>
-              <div className="links">
-                <a href={p.live} target="_blank" rel="noreferrer">
-                  Live demo &#8599;
-                </a>
-              </div>
+              <a className="live" href={p.live} target="_blank" rel="noreferrer">
+                Live demo <span className="arrow">&#8599;</span>
+              </a>
             </article>
           ))}
         </div>
@@ -262,7 +287,9 @@ export default function Home() {
       {/* Skills */}
       <section id="skills">
         <div className="sec-head">
-          <h2>Skills</h2>
+          <h2>
+            Ski<em>lls</em>
+          </h2>
           <p>What I work with</p>
         </div>
         <div className="skills">
@@ -282,7 +309,7 @@ export default function Home() {
       {/* Contact */}
       <section id="contact">
         <div className="contact">
-          <div>
+          <div className="contact-intro">
             <h2>Let&apos;s talk</h2>
             <p>
               Have an opportunity or a project in mind? Send me a message and I
